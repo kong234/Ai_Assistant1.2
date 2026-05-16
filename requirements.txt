@@ -1,0 +1,35 @@
+# ============================================================
+# TCS Companion Assistant (Project ElderVoice)
+# requirements.txt
+# ============================================================
+# ติดตั้งทั้งหมด: pip install -r requirements.txt
+# ============================================================
+
+# ── STT ─────────────────────────────────────────────────────
+speechrecognition==3.16.1      # Google STT (primary) — ไม่ต้อง API key
+faster-whisper                 # Whisper STT (fallback, local) — ใช้เมื่อไม่มีอินเทอร์เน็ต
+
+# ── TTS ─────────────────────────────────────────────────────
+edge-tts                       # Microsoft Neural TTS (primary) — ไม่ต้อง API key
+transformers                   # TTS fallback local — ใช้กับ MMS TTS (facebook/mms-tts-tha)
+torch                          # PyTorch สำหรับรันโมเดล VITS ของ MMS TTS
+
+# ── Audio I/O ───────────────────────────────────────────────
+sounddevice==0.5.5             # Audio input/output (microphone + playback)
+soundfile==0.13.1              # Audio file read/write (wav, mp3)
+numpy<2.0.0                    # Array processing (ต้อง <2.0 สำหรับ soundfile/whisper)
+scipy>=1.11.0                  # Signal processing (ใช้แปลงและเซฟไฟล์ .wav จาก MMS TTS)
+
+# ── LLM (Google Generative AI + local Ollama) ──────────────────────
+google-genai>=0.1.0            # Google Gemini API
+requests==2.33.1               # HTTP client สำหรับเรียก Ollama API
+# หมายเหตุ: ติดตั้ง Ollama แยก → https://ollama.com
+# แล้วรัน: ollama pull scb10x/typhoon2.1-gemma3-4b
+
+# ── Search & Weather ────────────────────────────────────────
+duckduckgo-search>=5.0.0       # DuckDuckGo search + weather API (ไม่ต้อง API key)
+ddgs
+
+# ── Utilities ───────────────────────────────────────────────
+python-dotenv==1.2.2           # โหลด .env สำหรับ config
+protobuf                       # Protocol buffers (ใช้กับ STT/ML libraries)
